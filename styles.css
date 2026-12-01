@@ -229,6 +229,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   padding: clamp(16px, 2.1vw, 23px) 0;
   border-bottom: 1px solid var(--line-soft);
   position: relative;
+  isolation: isolate;
   transition: border-color .25s;
 }
 .project::before {
