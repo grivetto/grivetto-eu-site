@@ -162,7 +162,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   line-height: .95; letter-spacing: -.02em;
   text-wrap: balance;
   margin: clamp(22px, 3vw, 34px) 0 clamp(22px, 3vw, 30px);
-  max-width: 15ch;
+  max-width: 100%;
 }
 .hero h1 em { font-style: italic; color: var(--accent); }
 .hero__sub { max-width: 46ch; color: var(--ink-soft); font-size: clamp(16px, 1.25vw, 19px); }
