@@ -1,13 +1,17 @@
 /* grivetto.eu — Pages worker: apex→www, proxy dei path legacy verso l'host Aruba.
    I path legacy (help desk PHP, landing storiche, immagini) restano sull'hosting originale.
    L'origine si raggiunge via origin.grivetto.eu (record DNS-only): l'hosting condiviso
-   risponde su qualunque Host del dominio, e il certificato è un wildcard *.grivetto.eu. */
-const ORIGIN = 'https://origin.grivetto.eu';
+   risponde su qualunque Host del dominio. TLS sull’origine dedicata non è valido (cert generico Aruba),
+   quindi il salto edge→origine resta in HTTP. */
+const ORIGIN = 'http://origin.grivetto.eu';
 const LEGACY = [/^\/hesk(\/|$)/i, /^\/aura-quiet-living(\/|$)/i, /^\/images(\/|$)/i, /\.php$/i];
 
 function toOrigin(location, base) {
   const next = new URL(location, base);
-  if (next.hostname === 'www.grivetto.eu' || next.hostname === 'grivetto.eu') next.hostname = 'origin.grivetto.eu';
+  if (next.hostname === 'www.grivetto.eu' || next.hostname === 'grivetto.eu') {
+    next.hostname = 'origin.grivetto.eu';
+    next.protocol = 'http:';
+  }
   return next;
 }
 
