@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="it" data-theme="light">
+<head>
+<meta charset="utf-8">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="/styles.css">
+<style>
+  html, body { width: 1200px; height: 630px; overflow: hidden; }
+  body { display: grid; grid-template-rows: auto 1fr auto; padding: 46px 64px 54px; }
+  .row { display: flex; justify-content: space-between; align-items: baseline; gap: 20px;
+    font: 500 12px/1 var(--mono); letter-spacing: .16em; text-transform: uppercase; color: var(--muted); }
+  h1 { font-family: var(--display); font-weight: 400; font-size: 92px; line-height: .93; letter-spacing: -.025em; max-width: 15ch; align-self: center; margin-top: 30px; }
+  h1 em { font-style: italic; color: var(--accent); }
+  .bot { display: flex; justify-content: space-between; align-items: flex-end; border-top: 1px solid var(--line); padding-top: 18px; }
+  .bot p { font: 500 13px/1.5 var(--mono); letter-spacing: .1em; text-transform: uppercase; }
+  .bot .sig { display: flex; align-items: center; gap: 10px; }
+  .bot img { width: 22px; height: 22px; border-radius: 50%; filter: grayscale(1); }
+  .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); display: inline-block; margin-right: 9px; }
+</style>
+</head>
+<body>
+  <div class="row"><span><span class="dot"></span>Torino · dal 1993</span><span>grivetto.eu</span></div>
+  <h1>Infrastrutture solide.<br>Interfacce che <em>restano</em>.</h1>
+  <div class="bot">
+    <p class="sig"><img src="/penguin-favicon.png" alt="">Sergio Grivetto</p>
+    <p>Senior IT Specialist · Full-Stack Architect</p>
+  </div>
+</body>
+</html>

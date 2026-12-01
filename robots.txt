@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /hesk/
+
+Sitemap: https://www.grivetto.eu/sitemap.xml
