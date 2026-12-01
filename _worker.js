@@ -8,10 +8,8 @@ const LEGACY = [/^\/hesk(\/|$)/i, /^\/aura-quiet-living(\/|$)/i, /^\/images(\/|$
 
 function toOrigin(location, base) {
   const next = new URL(location, base);
-  if (next.hostname === 'www.grivetto.eu' || next.hostname === 'grivetto.eu') {
-    next.hostname = 'origin.grivetto.eu';
-    next.protocol = 'http:';
-  }
+  if (next.hostname === 'www.grivetto.eu' || next.hostname === 'grivetto.eu') next.hostname = 'origin.grivetto.eu';
+  if (next.hostname.endsWith('grivetto.eu')) next.protocol = 'http:';
   return next;
 }
 
