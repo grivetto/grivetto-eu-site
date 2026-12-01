@@ -1,11 +1,18 @@
 /* grivetto.eu — Pages worker: apex→www, proxy dei path legacy verso l'host Aruba.
-   I path legacy (help desk PHP, landing storiche, immagini) restano sull'hosting originale:
-   si raggiunge l'origine con resolveOverride, così Host e SNI restano www.grivetto.eu. */
-const ORIGIN_IP = '31.11.36.55';
+   I path legacy (help desk PHP, landing storiche, immagini) restano sull'hosting originale.
+   L'origine si raggiunge via origin.grivetto.eu (record DNS-only): l'hosting condiviso
+   risponde su qualunque Host del dominio, e il certificato è un wildcard *.grivetto.eu. */
+const ORIGIN = 'https://origin.grivetto.eu';
 const LEGACY = [/^\/hesk(\/|$)/i, /^\/aura-quiet-living(\/|$)/i, /^\/images(\/|$)/i, /\.php$/i];
 
+function toOrigin(location, base) {
+  const next = new URL(location, base);
+  if (next.hostname === 'www.grivetto.eu' || next.hostname === 'grivetto.eu') next.hostname = 'origin.grivetto.eu';
+  return next;
+}
+
 async function fromOrigin(request, url) {
-  let target = new URL(url.pathname + url.search, 'https://www.grivetto.eu');
+  let target = new URL(url.pathname + url.search, ORIGIN);
   for (let hop = 0; hop < 4; hop++) {
     const headers = new Headers(request.headers);
     headers.delete('cf-connecting-ip');
@@ -15,11 +22,10 @@ async function fromOrigin(request, url) {
       headers,
       body: ['GET', 'HEAD'].includes(request.method) ? undefined : request.body,
       redirect: 'manual',
-      cf: { resolveOverride: ORIGIN_IP, cacheEverything: false },
     });
     const loc = res.headers.get('location');
-    if (res.status >= 300 && res.status < 400 && loc && new URL(loc, target).hostname === 'www.grivetto.eu') {
-      target = new URL(loc, target);
+    if (res.status >= 300 && res.status < 400 && loc) {
+      target = toOrigin(loc, target);
       continue;
     }
     const out = new Response(res.body, res);
