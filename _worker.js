@@ -1,15 +1,14 @@
 /* grivetto.eu — Pages worker: apex→www, proxy dei path legacy verso l'host Aruba.
    I path legacy (help desk PHP, landing storiche, immagini) restano sull'hosting originale.
-   L'origine si raggiunge via origin.grivetto.eu (record DNS-only): l'hosting condiviso
-   risponde su qualunque Host del dominio. TLS sull’origine dedicata non è valido (cert generico Aruba),
-   quindi il salto edge→origine resta in HTTP. */
-const ORIGIN = 'http://origin.grivetto.eu';
+   Si raggiunge l'origine su webx.aruba.it (il cui certificato è valido) forzando l'IP con
+   resolveOverride e l'Host corretto: il vhost Aruba risponde solo a www.grivetto.eu. */
+const ORIGIN = 'https://webx.aruba.it';
+const ORIGIN_IP = '31.11.36.55';
 const LEGACY = [/^\/hesk(\/|$)/i, /^\/aura-quiet-living(\/|$)/i, /^\/images(\/|$)/i, /\.php$/i];
 
 function toOrigin(location, base) {
   const next = new URL(location, base);
-  if (next.hostname === 'www.grivetto.eu' || next.hostname === 'grivetto.eu') next.hostname = 'origin.grivetto.eu';
-  if (next.hostname.endsWith('grivetto.eu')) next.protocol = 'http:';
+  if (['www.grivetto.eu', 'grivetto.eu', 'origin.grivetto.eu'].includes(next.hostname)) next.hostname = 'webx.aruba.it';
   return next;
 }
 
@@ -18,12 +17,13 @@ async function fromOrigin(request, url) {
   for (let hop = 0; hop < 4; hop++) {
     const headers = new Headers(request.headers);
     headers.delete('cf-connecting-ip');
-    headers.delete('host');
+    headers.set('Host', 'www.grivetto.eu');
     const res = await fetch(target.toString(), {
       method: request.method,
       headers,
       body: ['GET', 'HEAD'].includes(request.method) ? undefined : request.body,
       redirect: 'manual',
+      cf: { resolveOverride: ORIGIN_IP },
     });
     const loc = res.headers.get('location');
     if (res.status >= 300 && res.status < 400 && loc) {
