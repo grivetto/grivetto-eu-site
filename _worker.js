@@ -3,7 +3,7 @@
    Si raggiunge l'origine su webx.aruba.it (il cui certificato è valido) forzando l'IP con
    resolveOverride e l'Host corretto: il vhost Aruba risponde solo a www.grivetto.eu. */
 const ORIGIN = 'https://webx.aruba.it';
-const ORIGIN_IP = '31.11.36.55';
+const ORIGIN_DNS = 'origin.grivetto.eu';
 const LEGACY = [/^\/hesk(\/|$)/i, /^\/aura-quiet-living(\/|$)/i, /^\/images(\/|$)/i, /\.php$/i];
 
 function toOrigin(location, base) {
@@ -23,7 +23,7 @@ async function fromOrigin(request, url) {
       headers,
       body: ['GET', 'HEAD'].includes(request.method) ? undefined : request.body,
       redirect: 'manual',
-      cf: { resolveOverride: ORIGIN_IP },
+      cf: { resolveOverride: 'origin.grivetto.eu' },
     });
     const loc = res.headers.get('location');
     if (res.status >= 300 && res.status < 400 && loc) {
