@@ -72,6 +72,9 @@
     entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
   }, { rootMargin: '0px 0px -8% 0px' });
   $$('[data-reveal]').forEach(el => io.observe(el));
+  setTimeout(() => $$('[data-reveal]:not(.in)').forEach(el => {
+    if (el.getBoundingClientRect().top < innerHeight) el.classList.add('in');
+  }), 2500);
 
   /* ----------------------------------------------------------- lingua */
   const dict = {
