@@ -48,7 +48,7 @@
 
 *, *::before, *::after { box-sizing: border-box; }
 
-html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; overflow-x: hidden; }
+html { -webkit-text-size-adjust: 100%; overflow-x: hidden; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
@@ -404,3 +404,4 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 }
 
 .alias { display: block; scroll-margin-top: 70px; }
+section[id], main [id] { scroll-margin-top: 78px; }

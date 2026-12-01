@@ -38,6 +38,25 @@
     menu.setAttribute('aria-expanded', 'false');
   }));
 
+  /* ----------------------------------------------------------- ancoraggi */
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+  const jump = (target) => {
+    const el = document.querySelector(target);
+    if (el) el.scrollIntoView({ behavior: reduce.matches ? 'auto' : 'smooth', block: 'start' });
+  };
+  document.addEventListener('click', (e) => {
+    const a = e.target.closest('a[href^="#"]');
+    if (!a) return;
+    const id = a.getAttribute('href');
+    if (!id || id === '#') return;
+    const el = document.querySelector(id);
+    if (!el) return;
+    e.preventDefault();
+    history.pushState(null, '', id);
+    jump(id);
+  });
+  if (location.hash) setTimeout(() => jump(location.hash), 120);
+
   /* ----------------------------------------------------------- progetti */
   const more = $('#more');
   const moreBox = $('#more-projects');
