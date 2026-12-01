@@ -39,10 +39,9 @@
   }));
 
   /* ----------------------------------------------------------- ancoraggi */
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
   const jump = (target) => {
     const el = document.querySelector(target);
-    if (el) el.scrollIntoView({ behavior: reduce.matches ? 'auto' : 'smooth', block: 'start' });
+    if (el) el.scrollIntoView({ block: 'start' });
   };
   document.addEventListener('click', (e) => {
     const a = e.target.closest('a[href^="#"]');
